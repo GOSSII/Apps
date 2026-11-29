@@ -28,6 +28,10 @@ import { Confirm, Sheet } from '../components/Modals';
 /* Play wants the policy reachable from inside the app. It is the one thing here
    that needs the internet, and only because the person asked to read it. */
 const PRIVACY_URL = 'https://stockbook.sellertoolsindia.com/padhai-streak/privacy.html';
+// Our other free app for the same students: exam-form photo and signature in the exact KB.
+// The referrer tag lets Play Console show installs that came from here.
+const SAHI_SIZE_URL = 'https://play.google.com/store/apps/details?id=studio.gossii.sahisize'
+  + '&referrer=utm_source%3Dpadhai_streak%26utm_medium%3Dsettings%26utm_campaign%3Dcross_link';
 
 /* On Android the time is picked on the phone's own clock, not typed. Loaded
    only there, so the browser preview never touches the native module. */
@@ -394,7 +398,18 @@ export default function SettingsScreen() {
         />
       </Card>
 
-      <Text style={styles.footer}>Padhai Streak · v1.0.1</Text>
+      <SectionTitle>{t('moreApps')}</SectionTitle>
+      <Card flush>
+        <Row
+          first
+          title={t('sahiSizeTitle')}
+          subtitle={t('sahiSizeSub')}
+          onPress={() => { void Linking.openURL(SAHI_SIZE_URL).catch(() => {}); }}
+          testID="sahi-size"
+        />
+      </Card>
+
+      <Text style={styles.footer}>Padhai Streak · v1.0.2</Text>
 
       <Sheet visible={timeOpen} title={t('reminderTime')} onClose={() => setTimeOpen(false)}>
         <Text style={styles.fieldLabel}>{t('reminderTimePlaceholder')}</Text>
