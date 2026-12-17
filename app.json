@@ -58,7 +58,17 @@
           "defaultChannel": "daily-reminder"
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            { "name": "PadhaiToday", "label": "Today's study", "description": "Time studied today, streak and exam countdown", "minWidth": "250dp", "minHeight": "110dp", "targetCellWidth": 4, "targetCellHeight": 2, "updatePeriodMillis": 1800000 },
+            { "name": "PadhaiStreak", "label": "Streak", "description": "Your current study streak", "minWidth": "110dp", "minHeight": "110dp", "targetCellWidth": 2, "targetCellHeight": 2, "updatePeriodMillis": 1800000 },
+            { "name": "PadhaiExam", "label": "Exam countdown", "description": "Days left to your exam", "minWidth": "110dp", "minHeight": "110dp", "targetCellWidth": 2, "targetCellHeight": 2, "updatePeriodMillis": 1800000 }
+          ]
+        }
+      ]
     ]
   }
 }

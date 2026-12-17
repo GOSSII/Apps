@@ -6,6 +6,7 @@ import type {
   ActiveTimer, AppState, Exam, Nudges, Pomodoro, Reminder, Session, Subject, ThemePref
 } from './types';
 import { emptyState, loadState, saveState } from './lib/storage';
+import { refreshWidgets } from './widgets/refresh';
 import { dayKey } from './lib/dates';
 import { humanDuration } from './lib/format';
 import { breakSecondsOf, focusSecondsOf } from './lib/presets';
@@ -117,7 +118,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) void saveState(state);
+    if (ready) void saveState(state).then(refreshWidgets);
   }, [state, ready]);
 
   /* Leaving the app mid-sitting is the thing this app is trying to help with,
