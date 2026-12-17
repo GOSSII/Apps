@@ -2,7 +2,7 @@
   "expo": {
     "name": "Padhai Streak",
     "slug": "padhai-streak",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "padhaistreak",
@@ -28,7 +28,11 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.RECORD_AUDIO"
       ],
-      "versionCode": 1
+      "versionCode": 4,
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -52,6 +56,17 @@
           "icon": "./assets/android-icon-monochrome.png",
           "color": "#145247",
           "defaultChannel": "daily-reminder"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            { "name": "PadhaiToday", "label": "Today's study", "description": "Time studied today, streak and exam countdown", "minWidth": "250dp", "minHeight": "110dp", "targetCellWidth": 4, "targetCellHeight": 2, "updatePeriodMillis": 1800000 },
+            { "name": "PadhaiStreak", "label": "Streak", "description": "Your current study streak", "minWidth": "110dp", "minHeight": "110dp", "targetCellWidth": 2, "targetCellHeight": 2, "updatePeriodMillis": 1800000 },
+            { "name": "PadhaiExam", "label": "Exam countdown", "description": "Days left to your exam", "minWidth": "110dp", "minHeight": "110dp", "targetCellWidth": 2, "targetCellHeight": 2, "updatePeriodMillis": 1800000 }
+          ]
         }
       ]
     ]
